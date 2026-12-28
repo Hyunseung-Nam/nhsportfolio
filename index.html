@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>남현승 | 엔지니어링 포트폴리오</title>
+    <title>남현승 | 디지털 하드웨어 설계 포트폴리오</title>
     <meta
       name="description"
-      content="전자공학을 전공하며 소프트웨어와 디지털 시스템을 공부하고, 실제 프로젝트를 통해 성장해 온 과정을 정리한 남현승의 엔지니어링 포트폴리오"
+      content="RTL 설계, 컴퓨터 구조, VLSI 물리 설계를 공부하는 전자공학 전공생 남현승의 디지털 하드웨어 포트폴리오"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,34 +44,57 @@
       <section class="hero">
         <div class="container hero-layout">
           <div class="hero-copy reveal">
-            <p class="kicker">전자공학 · 소프트웨어 · 디지털 시스템</p>
+            <p class="kicker">전자공학 · 디지털 IC · FPGA</p>
             <h1>
-              전자공학을 전공하며<br>
-              <span>소프트웨어와 디지털 시스템을 공부하고 있습니다.</span>
+              디지털 하드웨어를<br>
+              <span>설계하고 검증합니다.</span>
             </h1>
-            <p class="hero-techline" id="techline" aria-live="polite">전자공학 · 소프트웨어 · 디지털 시스템</p>
+            <p class="hero-techline" id="techline" aria-live="polite">RTL 설계 · 컴퓨터 구조 · VLSI</p>
             <p class="hero-desc">
-              실제 운영 환경에 납품한 소프트웨어부터 현재의 디지털 시스템 학습까지,
-              직접 만들고 문제를 확인하며 성장해 온 과정을 기록합니다.
+              행렬곱 가속기와 CPU, LLM을 구동하는 CPU–NPU 다중 칩, FPGA 필기 인식 가속기까지,
+              직접 설계하고 검증한 과정을 기록합니다.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-solid" href="#direction">현재 방향 보기</a>
-              <a class="btn btn-ghost" href="projects.html">프로젝트 기록</a>
+              <a class="btn btn-solid" href="projects.html">하드웨어 프로젝트 보기</a>
+              <a class="btn btn-ghost" href="#direction">방향 보기</a>
             </div>
           </div>
 
           <aside class="hero-metrics reveal" aria-label="핵심 지표">
             <article class="metric-card delay-1">
-              <p>완료한 경험</p>
-              <strong>실사용 소프트웨어 3건</strong>
-              <span>납품 이후 유지보수와 개선 경험</span>
+              <p>설계 프로젝트</p>
+              <strong>하드웨어 4건</strong>
+              <span>가속기 · CPU · 다중 칩 NPU · FPGA</span>
             </article>
             <article class="metric-card delay-2">
-              <p>현재의 방향</p>
-              <strong>전자공학 · 디지털 시스템</strong>
-              <span>임베디드 · Verilog · FPGA · VLSI로 확장 중</span>
+              <p>설계 범위</p>
+              <strong>RTL · 합성 · 배치배선</strong>
+              <span>Verilog · SystemVerilog · ETRI 0.5µm</span>
             </article>
           </aside>
+        </div>
+      </section>
+
+      <section class="section" id="featured">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="kicker">대표 프로젝트</p>
+            <h2>직접 설계한 두 가지 가속기</h2>
+          </div>
+          <div class="stack-grid">
+            <article class="reveal">
+              <span class="journey-status status-current">FPGA · RISC-V</span>
+              <h3>AIRINK</h3>
+              <p>공중에 쓴 숫자를 분류하는 입력 보조 시스템. 4-way L1 가속기로 사이클을 30.88배 줄였습니다(정제 전 ROM 실측).</p>
+              <p><a href="https://github.com/Hyunseung-Nam/airink" target="_blank" rel="noreferrer">GitHub →</a></p>
+            </article>
+            <article class="reveal">
+              <span class="journey-status status-complete">SystemVerilog · RTL</span>
+              <h3>제로스킵 행렬곱 가속기</h3>
+              <p>입력이 0이면 해당 가중치 행의 연산을 통째로 건너뛰는 설계입니다. 팀 설계 프로젝트입니다.</p>
+              <p><a href="https://github.com/Hyunseung-Nam/matmul-zeroskip-accelerator" target="_blank" rel="noreferrer">GitHub →</a></p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -79,21 +102,21 @@
         <div class="container">
           <div class="teaser-inner reveal">
             <div>
-              <p class="kicker">엔지니어링 경험</p>
-              <h2>소프트웨어에서 시작해 확장해 온 엔지니어링 경험</h2>
-              <p>완료한 납품 프로젝트, 진행 중인 소프트웨어, 개인 프로토타입을 상태별로 기록합니다.</p>
+              <p class="kicker">프로젝트</p>
+              <h2>연산 가속을 중심으로 한 디지털 설계</h2>
+              <p>하드웨어 설계 프로젝트를 앞에, 이전의 소프트웨어 납품 경험을 뒤에 정리했습니다.</p>
               <div class="teaser-stat-row">
                 <div class="teaser-stat">
+                  <strong>4</strong>
+                  <span>하드웨어 설계</span>
+                </div>
+                <div class="teaser-stat">
                   <strong>3</strong>
-                  <span>완료 · 납품</span>
+                  <span>소프트웨어 납품</span>
                 </div>
                 <div class="teaser-stat">
                   <strong>2</strong>
-                  <span>진행 중</span>
-                </div>
-                <div class="teaser-stat">
-                  <strong>1</strong>
-                  <span>개인 · 프로토타입</span>
+                  <span>개인 · 진행 중 SW</span>
                 </div>
               </div>
             </div>
@@ -126,29 +149,29 @@
         <div class="container">
           <div class="section-head reveal">
             <p class="kicker">현재와 다음 방향</p>
-            <h2>경험을 지우지 않고, 공학의 범위를 넓혀갑니다</h2>
+            <h2>설계에서 검증까지, 깊이를 더합니다</h2>
           </div>
 
           <div class="stack-grid">
             <article class="reveal">
-              <span class="journey-status status-complete">완료 경험</span>
-              <h3>소프트웨어 시스템</h3>
-              <p>데스크톱 앱, 업무 시스템, 데이터 수집 도구를 구현하고 실제 운영 환경에서 유지보수했습니다.</p>
+              <span class="journey-status status-complete">설계 경험</span>
+              <h3>RTL · 컴퓨터 구조</h3>
+              <p>행렬곱 가속기, 행렬곱 특화 CPU, RV32I 기반 가속기를 설계했습니다.</p>
             </article>
             <article class="reveal">
-              <span class="journey-status status-current">학습 중</span>
-              <h3>디지털 시스템</h3>
-              <p>전자공학을 기반으로 디지털 논리와 하드웨어-소프트웨어의 연결을 공부하고 있습니다.</p>
+              <span class="journey-status status-complete">설계 경험</span>
+              <h3>VLSI 물리 설계</h3>
+              <p>ETRI 0.5µm 공정 설계에서 합성과 배치배선을 다뤘습니다.</p>
             </article>
             <article class="reveal">
-              <span class="journey-status status-next">다음 단계</span>
-              <h3>Verilog · FPGA</h3>
-              <p>학습 내용을 작은 설계와 검증 프로젝트로 옮기고, 이후 이 영역의 기록을 추가할 예정입니다.</p>
+              <span class="journey-status status-current">보완 중</span>
+              <h3>검증</h3>
+              <p>RTL 시뮬레이션과 UVM 검증, 보드 실측을 더 빈틈없이 하는 것이 지금의 과제입니다.</p>
             </article>
             <article class="reveal">
               <span class="journey-status status-longterm">장기 방향</span>
-              <h3>임베디드 · VLSI · 연구</h3>
-              <p>임베디드 시스템과 VLSI를 더 깊이 이해하고, 연구 프로젝트로 연결하는 것을 장기 방향으로 두고 있습니다.</p>
+              <h3>가속기 · 연구</h3>
+              <p>NPU와 같은 연산 가속 구조를 더 깊이 공부하고 연구로 연결하고자 합니다.</p>
             </article>
           </div>
         </div>
@@ -160,8 +183,8 @@
             <p class="kicker">연락</p>
             <h2>공학을 공부하고 만드는 과정을 계속 기록합니다.</h2>
             <p>
-              기존 소프트웨어 경험과 앞으로의 디지털 시스템 프로젝트는<br>
-              GitHub와 이 포트폴리오에 구분해 남기겠습니다.
+              하드웨어 설계 기록과 이전의 소프트웨어 경험을<br>
+              GitHub와 이 포트폴리오에 남기고 있습니다.
             </p>
           </div>
           <div class="contact-links">
@@ -204,9 +227,9 @@
         if (!reduceMotion) {
           const el = document.getElementById("techline");
           const phrases = [
-            "전자공학 · 소프트웨어 시스템",
-            "디지털 논리 · 임베디드 소프트웨어",
-            "Verilog · FPGA · VLSI — 학습과 프로젝트로 확장 중",
+            "Verilog · SystemVerilog RTL 설계",
+            "CPU · NPU · FPGA 가속기",
+            "합성 · 배치배선 · 검증",
           ];
 
           el.textContent = "";

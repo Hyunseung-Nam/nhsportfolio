@@ -6,7 +6,7 @@
     <title>남현승 | 프로젝트</title>
     <meta
       name="description"
-      content="완료한 실사용 소프트웨어, 진행 중인 개발, 개인 프로토타입을 상태별로 구분한 남현승의 프로젝트 기록"
+      content="행렬곱 가속기, CPU, CPU–NPU 다중 칩, FPGA 필기 인식 가속기와 소프트웨어 프로젝트를 정리한 남현승의 프로젝트 기록"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,13 +46,14 @@
           <div class="hero-copy reveal">
             <p class="kicker">프로젝트 기록</p>
             <h1 style="font-size: clamp(1.8rem, 4.5vw, 2.8rem);">
-              완료와 진행 상태를 구분한,<br>
-              <span>소프트웨어 프로젝트의 기록</span>
+              디지털 하드웨어 설계와,<br>
+              <span>그 이전의 소프트웨어 프로젝트</span>
             </h1>
           </div>
 
           <div class="filter-tabs reveal" role="group" aria-label="프로젝트 필터">
             <button class="filter-btn active" data-filter="all">전체</button>
+            <button class="filter-btn" data-filter="hardware">하드웨어</button>
             <button class="filter-btn" data-filter="shipped">완료 · 납품</button>
             <button class="filter-btn" data-filter="building">진행 중</button>
             <button class="filter-btn" data-filter="personal">개인</button>
@@ -63,11 +64,117 @@
       <section class="section" style="padding-top: 0.5rem;">
         <div class="container">
 
-          <!-- PROJECT 01 · 코인 세탁소 포인트 관리 -->
-          <article class="project-panel reveal" data-category="shipped">
+          <article class="project-panel reveal" data-category="hardware">
             <div class="project-info">
               <div class="project-tag-row">
                 <p class="project-tag">PROJECT 01</p>
+                <span class="badge badge-shipped">대표 · EE362</span>
+              </div>
+              <h3>AIRINK — 필기 의도 예측 입력 보조</h3>
+              <p>카메라가 추적한 손 좌표로 공중에 쓰는 숫자 0~3을 분류하고, 사용자가 승인하면 자동 완성합니다.</p>
+              <ul class="project-points">
+                <li>RV32I CPU와 4-way L1 거리 가속기를 DE2(Cyclone II)에 구현</li>
+                <li>가속 시 186,090 → 6,027 cycles (30.88배, 정제 전 ROM 실측)</li>
+                <li>완성 필기 정확도 26/31 (휴리스틱 설계에 쓴 데이터의 LOOCV)</li>
+                <li>RTL 시뮬레이션·UVM 최종 검증은 미완료</li>
+              </ul>
+              <p class="stack-note">Verilog · RISC-V Assembly · Quartus · HUSKYLENS · Python</p>
+              <p class="stack-note"><a href="https://github.com/Hyunseung-Nam/airink" target="_blank" rel="noreferrer">GitHub 코드 보기 →</a></p>
+            </div>
+
+            <figure class="project-media">
+              <div class="media-box">
+                <img src="assets/airink_fpga.png" alt="FPGA에서 RV32I와 4-way 가속기의 사이클을 비교한 GUI 화면" loading="lazy" style="max-height: 440px; object-fit: contain;" />
+                <figcaption>FPGA 실측 화면 — RV32I 순차 연산과 4-way 가속 비교</figcaption>
+              </div>
+            </figure>
+          </article>
+
+          <article class="project-panel accent reveal" data-category="hardware">
+            <div class="project-info">
+              <div class="project-tag-row">
+                <p class="project-tag">PROJECT 02</p>
+                <span class="badge badge-shipped">대표 · 팀 프로젝트</span>
+              </div>
+              <h3>제로스킵 행렬곱 가속기</h3>
+              <p>입력이 0이면 해당 가중치 행을 통째로 건너뛰는 행렬곱 가속기입니다. 팀 설계 프로젝트이며, 기준 설계·중첩 설계·제로스킵 설계의 RTL을 공개했습니다.</p>
+              <ul class="project-points">
+                <li>입력이 0: 1 cycle, 가중치 읽기와 MAC 생략</li>
+                <li>입력이 0이 아님: 4·N + 2 cycles (설계 스케줄 기준)</li>
+                <li>테스트 데이터 10,000개 모델 평가: 양자화 97.07% (RTL 실행값 아님)</li>
+              </ul>
+              <p class="stack-note">SystemVerilog · Python · 고정소수점 양자화</p>
+              <p class="stack-note"><a href="https://github.com/Hyunseung-Nam/matmul-zeroskip-accelerator" target="_blank" rel="noreferrer">GitHub 코드 보기 →</a></p>
+            </div>
+
+            <figure class="project-media">
+              <div class="project-placeholder">
+                <div class="placeholder-inner">
+                  <p class="placeholder-label">MATRIX ACCELERATOR</p>
+                  <div class="tech-chips"><span class="tech-chip">Zero-skip</span><span class="tech-chip">Booth MAC</span><span class="tech-chip">SystemVerilog</span></div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="project-panel reveal" data-category="hardware">
+            <div class="project-info">
+              <div class="project-tag-row">
+                <p class="project-tag">PROJECT 03</p>
+                <span class="badge badge-shipped">팀 6명</span>
+              </div>
+              <h3>LLM 구동 CPU–NPU 다중 칩 시스템</h3>
+              <p>영어 문장을 모터 제어 패킷으로 바꾸는 경량 LLM(stories260K)을 직접 설계한 CPU–NPU 다중 칩에서 구동하고 검증했습니다. 담당: RTL·물리 설계 (RTL 구조 검토, 개별 칩 합성·배치·배선 최적화).</p>
+              <ul class="project-points">
+                <li>제어 CPU 1개와 12비트 NPU 16개, 6포트 전역 SRAM</li>
+                <li>팀 결과(시뮬레이션): 의도 분류 55/61, 게이트 수준 UVM 출력 150워드 일치</li>
+                <li>팀 결과: 레이아웃 26종 DRC 위반 0건, LVS 일치</li>
+                <li>제작 칩 측정값은 아니며, STA·SDF는 패드 ECO 이전 자료</li>
+              </ul>
+              <p class="stack-note">SystemVerilog · UVM · ETRI 0.5µm · 2026.11 ~ 12</p>
+            </div>
+
+            <figure class="project-media">
+              <div class="project-placeholder">
+                <div class="placeholder-inner">
+                  <p class="placeholder-label">CPU–NPU MULTI-CHIP</p>
+                  <div class="tech-chips"><span class="tech-chip">16 NPUs</span><span class="tech-chip">6-port SRAM</span><span class="tech-chip">28 pins/chip</span><span class="tech-chip">6-bit weights</span></div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="project-panel reveal" data-category="hardware">
+            <div class="project-info">
+              <div class="project-tag-row">
+                <p class="project-tag">PROJECT 04</p>
+                <span class="badge badge-shipped">설계 프로젝트 2</span>
+              </div>
+              <h3>행렬곱 특화 CPU</h3>
+              <p>MATMUL 연산 장치를 통합한 CPU를 설계하고 합성과 배치배선까지 진행했습니다.</p>
+              <ul class="project-points">
+                <li>제어부·데이터패스·ALU·메모리 인터페이스·MATMUL 구성</li>
+                <li>Oasys 합성, Nitro 배치배선 산출물 확보</li>
+                <li>40ns 실행에서 8개 케이스 통과, 별도 재시도 1건은 타임아웃</li>
+              </ul>
+              <p class="stack-note">SystemVerilog · Oasys · Nitro · ETRI 0.5µm</p>
+            </div>
+
+            <figure class="project-media">
+              <div class="project-placeholder">
+                <div class="placeholder-inner">
+                  <p class="placeholder-label">MATMUL CPU</p>
+                  <div class="tech-chips"><span class="tech-chip">ALU</span><span class="tech-chip">Datapath</span><span class="tech-chip">MATMUL</span><span class="tech-chip">Synthesis</span><span class="tech-chip">P&R</span></div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <!-- PROJECT 05 · 코인 세탁소 포인트 관리 -->
+          <article class="project-panel reveal" data-category="shipped">
+            <div class="project-info">
+              <div class="project-tag-row">
+                <p class="project-tag">PROJECT 05</p>
                 <span class="badge badge-shipped">완료 · 납품</span>
               </div>
               <h3>코인 세탁소 포인트 관리 프로그램</h3>
@@ -97,11 +204,11 @@
             </figure>
           </article>
 
-          <!-- PROJECT 02 · 피부관리샵 회원권 관리 -->
+          <!-- PROJECT 06 · 피부관리샵 회원권 관리 -->
           <article class="project-panel accent reveal" data-category="shipped">
             <div class="project-info">
               <div class="project-tag-row">
-                <p class="project-tag">PROJECT 02</p>
+                <p class="project-tag">PROJECT 06</p>
                 <span class="badge badge-shipped">완료 · 납품</span>
               </div>
               <h3>피부관리샵 회원권 관리 시스템</h3>
@@ -129,11 +236,11 @@
             </figure>
           </article>
 
-          <!-- PROJECT 03 · PC Spec -->
+          <!-- PROJECT 07 · PC Spec -->
           <article class="project-panel accent reveal" data-category="shipped">
             <div class="project-info">
               <div class="project-tag-row">
-                <p class="project-tag">PROJECT 03</p>
+                <p class="project-tag">PROJECT 07</p>
                 <span class="badge badge-shipped">완료 · 납품</span>
               </div>
               <h3>시스템 정보 수집 프로그램 (PC 사양 확인)</h3>
@@ -163,11 +270,11 @@
             </figure>
           </article>
 
-          <!-- PROJECT 04 · Micro ERP -->
+          <!-- PROJECT 08 · Micro ERP -->
           <article class="project-panel reveal" data-category="personal">
             <div class="project-info">
               <div class="project-tag-row">
-                <p class="project-tag">PROJECT 04</p>
+                <p class="project-tag">PROJECT 08</p>
                 <span class="badge badge-prototype">프로토타입</span>
               </div>
               <h3>Micro ERP System</h3>
@@ -192,50 +299,11 @@
             </figure>
           </article>
 
-          <!-- PROJECT 05 · LabGuard -->
-          <article class="project-panel reveal" data-category="building">
-            <div class="project-info">
-              <div class="project-tag-row">
-                <p class="project-tag">PROJECT 05</p>
-                <span class="badge badge-wip">진행 중</span>
-              </div>
-              <h3>LabGuard — 연구실 장비 이상 감지 & 모니터링</h3>
-              <p>
-                장시간 동작하는 연구실 장비의 상태를 원격에서 확인하고,
-                이상 상황을 빠르게 알리기 위한 모니터링 시스템을 개발 중입니다.
-                현재는 장비 연결, 시계열 데이터 저장, 알림 흐름을 하나의 환경에서
-                다루는 것을 목표로 구현 범위를 정리하고 있습니다.
-              </p>
-              <ul class="project-points">
-                <li>실험 장비 연결과 이상 감지 흐름 구현 중</li>
-                <li>시계열 데이터 저장 · 대시보드 · 알림 기능 개발 중</li>
-                <li>Docker 기반 실행 환경 구성 중</li>
-              </ul>
-              <p class="stack-note">React · FastAPI · TimescaleDB · Python · pyserial · Telegram Bot API · Docker</p>
-            </div>
-
-            <figure class="project-media">
-              <div class="project-placeholder">
-                <div class="placeholder-inner">
-                  <p class="placeholder-label">개발 진행 중</p>
-                  <div class="tech-chips">
-                    <span class="tech-chip">React</span>
-                    <span class="tech-chip">FastAPI</span>
-                    <span class="tech-chip">TimescaleDB</span>
-                    <span class="tech-chip">RS-232</span>
-                    <span class="tech-chip">Telegram API</span>
-                    <span class="tech-chip">Docker</span>
-                  </div>
-                </div>
-              </div>
-            </figure>
-          </article>
-
-          <!-- PROJECT 06 · Behavior-OS -->
+          <!-- PROJECT 09 · Behavior-OS -->
           <article class="project-panel accent reveal" data-category="building">
             <div class="project-info">
               <div class="project-tag-row">
-                <p class="project-tag">PROJECT 06</p>
+                <p class="project-tag">PROJECT 09</p>
                 <span class="badge badge-wip">진행 중</span>
               </div>
               <h3>Behavior-OS — 지금 당장 하나만</h3>
