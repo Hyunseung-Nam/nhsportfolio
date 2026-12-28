@@ -1040,3 +1040,8 @@ html.js-motion .reveal.is-visible {
     opacity: 0.42;
   }
 }
+
+/* text-only project cards */
+.project-panel:not(:has(.project-media)) {
+  grid-template-columns: 1fr;
+}
